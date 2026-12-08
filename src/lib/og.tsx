@@ -1,6 +1,6 @@
 import {readFile} from "node:fs/promises";
 import {join} from "node:path";
-import type {ReactNode} from "react";
+import type {CSSProperties, ReactNode} from "react";
 import {profile} from "@/data/profile";
 import {colors} from "@/lib/theme";
 
@@ -41,23 +41,39 @@ export function OgFrame({path, children}: OgFrameProps) {
     );
 }
 
+// The title column and the preview panel share this width, so a wider panel narrows the title
+const ROW_WIDTH = 1000;
+
+const panel: CSSProperties = {
+    display: "flex",
+    flexDirection: "column",
+    width: 440,
+    padding: 28,
+    borderRadius: 24,
+    background: colors.surface,
+    border: `2px solid ${colors.lineStrong}`,
+    fontSize: 20,
+    lineHeight: 1.5,
+};
+
 type OgToolCardProps = {
     title: string;
     tagline: string;
     /** Short selling points, shown as pill badges under the tagline. */
     features: string[];
-    /** Width cap for the title column, so long titles wrap before the preview. */
-    maxWidth?: number;
-    /** A mock of the tool on the right, so the card shows what the tool does. */
+    /** Overrides for the preview panel, such as a wider width. */
+    panelStyle?: CSSProperties;
+    /** A mock of the tool, shown in a panel on the right so the card shows what the tool does. */
     children: ReactNode;
 };
 
 /** A tool's share image: its title, tagline and feature badges beside a preview of the tool. */
-export function OgToolCard({title, tagline, features, maxWidth = 560, children}: OgToolCardProps) {
+export function OgToolCard({title, tagline, features, panelStyle, children}: OgToolCardProps) {
+    const panelStyles = {...panel, ...panelStyle};
     return (
         <OgFrame path="minhajul.info/tools">
             <div style={{display: "flex", alignItems: "center", justifyContent: "space-between", marginTop: 40}}>
-                <div style={{display: "flex", flexDirection: "column", maxWidth}}>
+                <div style={{display: "flex", flexDirection: "column", maxWidth: ROW_WIDTH - Number(panelStyles.width)}}>
                     <div style={{fontSize: 68, fontWeight: 700, letterSpacing: -2, lineHeight: 1.05}}>{title}</div>
                     <div style={{fontSize: 28, color: colors.muted, marginTop: 24, lineHeight: 1.4}}>{tagline}</div>
                     <div style={{display: "flex", gap: 12, marginTop: 36}}>
@@ -78,7 +94,7 @@ export function OgToolCard({title, tagline, features, maxWidth = 560, children}:
                         ))}
                     </div>
                 </div>
-                {children}
+                <div style={panelStyles}>{children}</div>
             </div>
         </OgFrame>
     );

@@ -28,66 +28,55 @@ export default function Image() {
                 title={timezoneOverlap.title}
                 tagline="Find the working hours you share across time zones, for any date."
                 features={FEATURES}
+                panelStyle={{padding: 24, lineHeight: "normal"}}
             >
-                <div
-                    style={{
-                        display: "flex",
-                        flexDirection: "column",
-                        width: 440,
-                        padding: 24,
-                        borderRadius: 24,
-                        background: colors.surface,
-                        border: `2px solid ${colors.lineStrong}`,
-                    }}
-                >
-                    <div style={{display: "flex", fontSize: 30, fontWeight: 700}}>
-                        <span style={{color: SUCCESS}}>3 h</span>
-                        <span style={{marginLeft: 10}}>of overlap</span>
-                    </div>
-                    <div style={{display: "flex", position: "relative", flexDirection: "column", marginTop: 8}}>
-                        {ROWS.map(row => (
-                            <div key={row.city} style={{display: "flex", flexDirection: "column", marginTop: 18}}>
-                                <div style={{display: "flex", justifyContent: "space-between", fontSize: 18}}>
-                                    <span>{row.city}</span>
-                                    <span style={{color: colors.subtle}}>{row.hours}</span>
-                                </div>
+                <div style={{display: "flex", fontSize: 30, fontWeight: 700}}>
+                    <span style={{color: SUCCESS}}>3 h</span>
+                    <span style={{marginLeft: 10}}>of overlap</span>
+                </div>
+                <div style={{display: "flex", position: "relative", flexDirection: "column", marginTop: 8}}>
+                    {ROWS.map(row => (
+                        <div key={row.city} style={{display: "flex", flexDirection: "column", marginTop: 18}}>
+                            <div style={{display: "flex", justifyContent: "space-between", fontSize: 18}}>
+                                <span>{row.city}</span>
+                                <span style={{color: colors.subtle}}>{row.hours}</span>
+                            </div>
+                            <div
+                                style={{
+                                    display: "flex",
+                                    position: "relative",
+                                    height: 30,
+                                    marginTop: 8,
+                                    borderRadius: 8,
+                                    background: "rgba(255,255,255,0.04)",
+                                }}
+                            >
                                 <div
                                     style={{
-                                        display: "flex",
-                                        position: "relative",
-                                        height: 30,
-                                        marginTop: 8,
-                                        borderRadius: 8,
-                                        background: "rgba(255,255,255,0.04)",
+                                        position: "absolute",
+                                        top: 5,
+                                        bottom: 5,
+                                        left: x(row.start),
+                                        width: x(row.end - row.start),
+                                        borderRadius: 4,
+                                        background: "rgba(96,165,250,0.4)",
                                     }}
-                                >
-                                    <div
-                                        style={{
-                                            position: "absolute",
-                                            top: 5,
-                                            bottom: 5,
-                                            left: x(row.start),
-                                            width: x(row.end - row.start),
-                                            borderRadius: 4,
-                                            background: "rgba(96,165,250,0.4)",
-                                        }}
-                                    />
-                                </div>
+                                />
                             </div>
-                        ))}
-                        <div
-                            style={{
-                                position: "absolute",
-                                top: 10,
-                                bottom: 0,
-                                left: x(OVERLAP.start),
-                                width: x(OVERLAP.end - OVERLAP.start),
-                                borderLeft: `2px solid ${SUCCESS}`,
-                                borderRight: `2px solid ${SUCCESS}`,
-                                background: "rgba(74,222,128,0.12)",
-                            }}
-                        />
-                    </div>
+                        </div>
+                    ))}
+                    <div
+                        style={{
+                            position: "absolute",
+                            top: 10,
+                            bottom: 0,
+                            left: x(OVERLAP.start),
+                            width: x(OVERLAP.end - OVERLAP.start),
+                            borderLeft: `2px solid ${SUCCESS}`,
+                            borderRight: `2px solid ${SUCCESS}`,
+                            background: "rgba(74,222,128,0.12)",
+                        }}
+                    />
                 </div>
             </OgToolCard>
         ),

@@ -26,60 +26,46 @@ export default function Image() {
                 features={FEATURES}
             >
                 {/* A mock decoded token, so the card shows what the tool does */}
+                <div style={{display: "flex", fontSize: 18, color: colors.subtle}}>
+                    <span style={{color: JWT_SEGMENTS.header.hex}}>eyJhbGciOi</span>
+                    <span>.</span>
+                    <span style={{color: JWT_SEGMENTS.payload.hex}}>eyJzdWIiOiIx</span>
+                    <span>.</span>
+                    <span style={{color: JWT_SEGMENTS.signature.hex}}>SflKxwRJ</span>
+                </div>
+                <div style={{display: "flex", marginTop: 20, fontSize: 16, color: colors.subtle}}>PAYLOAD</div>
+                <div style={{display: "flex", flexDirection: "column", marginTop: 6, color: JWT_SEGMENTS.payload.hex}}>
+                    <div style={{display: "flex"}}>{"{"}</div>
+                    {PAYLOAD_LINES.map(([key, value]) => (
+                        <div key={key} style={{display: "flex", paddingLeft: 24}}>
+                            {`"${key}": ${value}`}
+                        </div>
+                    ))}
+                    <div style={{display: "flex"}}>{"}"}</div>
+                </div>
                 <div
                     style={{
                         display: "flex",
-                        flexDirection: "column",
-                        width: 440,
-                        padding: 28,
-                        borderRadius: 24,
-                        background: colors.surface,
-                        border: `2px solid ${colors.lineStrong}`,
-                        fontSize: 20,
-                        lineHeight: 1.5,
+                        justifyContent: "space-between",
+                        alignItems: "center",
+                        marginTop: 20,
+                        paddingTop: 16,
+                        borderTop: `2px solid ${colors.line}`,
+                        fontSize: 17,
+                        color: colors.subtle,
                     }}
                 >
-                    <div style={{display: "flex", fontSize: 18, color: colors.subtle}}>
-                        <span style={{color: JWT_SEGMENTS.header.hex}}>eyJhbGciOi</span>
-                        <span>.</span>
-                        <span style={{color: JWT_SEGMENTS.payload.hex}}>eyJzdWIiOiIx</span>
-                        <span>.</span>
-                        <span style={{color: JWT_SEGMENTS.signature.hex}}>SflKxwRJ</span>
-                    </div>
-                    <div style={{display: "flex", marginTop: 20, fontSize: 16, color: colors.subtle}}>PAYLOAD</div>
-                    <div style={{display: "flex", flexDirection: "column", marginTop: 6, color: JWT_SEGMENTS.payload.hex}}>
-                        <div style={{display: "flex"}}>{"{"}</div>
-                        {PAYLOAD_LINES.map(([key, value]) => (
-                            <div key={key} style={{display: "flex", paddingLeft: 24}}>
-                                {`"${key}": ${value}`}
-                            </div>
-                        ))}
-                        <div style={{display: "flex"}}>{"}"}</div>
-                    </div>
-                    <div
+                    <span>Expires in 2 hours</span>
+                    <span
                         style={{
-                            display: "flex",
-                            justifyContent: "space-between",
-                            alignItems: "center",
-                            marginTop: 20,
-                            paddingTop: 16,
-                            borderTop: `2px solid ${colors.line}`,
-                            fontSize: 17,
-                            color: colors.subtle,
+                            padding: "4px 14px",
+                            borderRadius: 999,
+                            border: "2px solid rgba(74,222,128,0.4)",
+                            color: "#4ade80",
                         }}
                     >
-                        <span>Expires in 2 hours</span>
-                        <span
-                            style={{
-                                padding: "4px 14px",
-                                borderRadius: 999,
-                                border: "2px solid rgba(74,222,128,0.4)",
-                                color: "#4ade80",
-                            }}
-                        >
-                            Valid
-                        </span>
-                    </div>
+                        Valid
+                    </span>
                 </div>
             </OgToolCard>
         ),

@@ -27,48 +27,34 @@ export default function Image() {
                 title={cronExplainer.title}
                 tagline="Cron schedules in plain English, with the next runs in your time zone."
                 features={FEATURES}
-                maxWidth={520}
+                panelStyle={{width: 480}}
             >
+                <div style={{display: "flex", justifyContent: "space-between"}}>
+                    {FIELDS.map((field, index) => (
+                        <div key={index} style={{display: "flex", flexDirection: "column", alignItems: "center"}}>
+                            <div style={{fontSize: 28, color: colors.accent}}>{field.raw}</div>
+                            <div style={{fontSize: 15, color: colors.subtle}}>{field.label}</div>
+                        </div>
+                    ))}
+                </div>
+                <div style={{display: "flex", marginTop: 20, fontSize: 22, fontWeight: 700}}>
+                    At every 15th minute past every hour from 9 through 17 on Monday through Friday.
+                </div>
                 <div
                     style={{
                         display: "flex",
                         flexDirection: "column",
-                        width: 480,
-                        padding: 28,
-                        borderRadius: 24,
-                        background: colors.surface,
-                        border: `2px solid ${colors.lineStrong}`,
-                        fontSize: 20,
-                        lineHeight: 1.5,
+                        marginTop: 20,
+                        paddingTop: 16,
+                        borderTop: `2px solid ${colors.line}`,
+                        fontSize: 18,
+                        color: colors.muted,
                     }}
                 >
-                    <div style={{display: "flex", justifyContent: "space-between"}}>
-                        {FIELDS.map((field, index) => (
-                            <div key={index} style={{display: "flex", flexDirection: "column", alignItems: "center"}}>
-                                <div style={{fontSize: 28, color: colors.accent}}>{field.raw}</div>
-                                <div style={{fontSize: 15, color: colors.subtle}}>{field.label}</div>
-                            </div>
-                        ))}
-                    </div>
-                    <div style={{display: "flex", marginTop: 20, fontSize: 22, fontWeight: 700}}>
-                        At every 15th minute past every hour from 9 through 17 on Monday through Friday.
-                    </div>
-                    <div
-                        style={{
-                            display: "flex",
-                            flexDirection: "column",
-                            marginTop: 20,
-                            paddingTop: 16,
-                            borderTop: `2px solid ${colors.line}`,
-                            fontSize: 18,
-                            color: colors.muted,
-                        }}
-                    >
-                        <div style={{display: "flex", fontSize: 14, color: colors.subtle, letterSpacing: 2}}>NEXT RUNS</div>
-                        {RUNS.map(run => (
-                            <div key={run} style={{display: "flex", marginTop: 6}}>{run}</div>
-                        ))}
-                    </div>
+                    <div style={{display: "flex", fontSize: 14, color: colors.subtle, letterSpacing: 2}}>NEXT RUNS</div>
+                    {RUNS.map(run => (
+                        <div key={run} style={{display: "flex", marginTop: 6}}>{run}</div>
+                    ))}
                 </div>
             </OgToolCard>
         ),
