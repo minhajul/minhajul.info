@@ -9,7 +9,7 @@ function repoSlug(url: string) {
     return url.replace(/^https?:\/\/(www\.)?github\.com\//, "");
 }
 
-function Preview({project, eager}: { project: Project; eager: boolean }) {
+function Preview({project, eager}: { project: Project; eager?: boolean }) {
     if (project.image) {
         return (
             <Image
@@ -48,7 +48,7 @@ type ProjectCardProps = {
     eager?: boolean;
 };
 
-export default function ProjectCard({project, eager = false}: ProjectCardProps) {
+export default function ProjectCard({project, eager}: ProjectCardProps) {
     return (
         <Card padded={false} className="flex h-full flex-col">
             <div className="relative aspect-[16/9] overflow-hidden border-b border-line bg-background">
