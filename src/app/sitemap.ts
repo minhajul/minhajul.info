@@ -8,7 +8,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
     return ['', 'contact', 'projects', 'experiences', 'tools', ...toolRoutes].map((route) => ({
         url: `${BASE_URL}/${route}`.replace(/\/$/, ''),
-        lastModified: new Date(),
         changeFrequency: 'monthly',
         priority: route === '' ? 1 : 0.8,
     }));
