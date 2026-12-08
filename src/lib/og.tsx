@@ -2,9 +2,13 @@ import {readFile} from "node:fs/promises";
 import {join} from "node:path";
 import type {CSSProperties, ReactNode} from "react";
 import {profile} from "@/data/profile";
+import type {Tool} from "@/data/tools";
 import {colors} from "@/lib/theme";
 
 export const ogSize = {width: 1200, height: 630};
+
+/** A tool share image's alt text. */
+export const toolOgAlt = (tool: Tool) => `${tool.title} — a free tool by ${profile.name}`;
 
 /** The profile photo as a data URL, since generated images can't load files by path. */
 export async function loadProfilePhoto() {

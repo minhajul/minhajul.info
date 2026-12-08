@@ -2,9 +2,9 @@ import {ImageResponse} from "next/og";
 import {profile} from "@/data/profile";
 import {linkedInPostFormatter} from "@/data/tools";
 import {colors} from "@/lib/theme";
-import {loadProfilePhoto, OgToolCard, ogSize} from "@/lib/og";
+import {loadProfilePhoto, ogSize, OgToolCard, toolOgAlt} from "@/lib/og";
 
-export const alt = `${linkedInPostFormatter.title} — a free tool by ${profile.name}`;
+export const alt = toolOgAlt(linkedInPostFormatter);
 export const size = ogSize;
 export const contentType = "image/png";
 

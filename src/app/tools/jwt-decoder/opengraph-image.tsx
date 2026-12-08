@@ -1,11 +1,10 @@
 import {ImageResponse} from "next/og";
-import {profile} from "@/data/profile";
 import {jwtDecoder} from "@/data/tools";
 import {colors} from "@/lib/theme";
-import {OgToolCard, ogSize} from "@/lib/og";
+import {ogSize, OgToolCard, toolOgAlt} from "@/lib/og";
 import {JWT_SEGMENTS} from "@/lib/jwtSegments";
 
-export const alt = `${jwtDecoder.title} — a free tool by ${profile.name}`;
+export const alt = toolOgAlt(jwtDecoder);
 export const size = ogSize;
 export const contentType = "image/png";
 

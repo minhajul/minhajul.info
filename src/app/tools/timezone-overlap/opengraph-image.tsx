@@ -1,10 +1,9 @@
 import {ImageResponse} from "next/og";
-import {profile} from "@/data/profile";
 import {timezoneOverlap} from "@/data/tools";
 import {colors} from "@/lib/theme";
-import {OgToolCard, ogSize} from "@/lib/og";
+import {ogSize, OgToolCard, toolOgAlt} from "@/lib/og";
 
-export const alt = `${timezoneOverlap.title} — a free tool by ${profile.name}`;
+export const alt = toolOgAlt(timezoneOverlap);
 export const size = ogSize;
 export const contentType = "image/png";
 
