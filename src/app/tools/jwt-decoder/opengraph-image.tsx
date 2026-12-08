@@ -58,7 +58,7 @@ export default function Image() {
                             padding: "4px 14px",
                             borderRadius: 999,
                             border: "2px solid rgba(74,222,128,0.4)",
-                            color: "#4ade80",
+                            color: colors.success,
                         }}
                     >
                         Valid

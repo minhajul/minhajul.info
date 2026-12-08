@@ -16,7 +16,6 @@ const ROWS = [
 const OVERLAP = {start: 14, end: 17};
 const TRACK_WIDTH = 392;
 const x = (hour: number) => (hour / 24) * TRACK_WIDTH;
-const SUCCESS = "#4ade80";
 
 export default function Image() {
     return new ImageResponse(
@@ -28,7 +27,7 @@ export default function Image() {
                 panelStyle={{padding: 24, lineHeight: "normal"}}
             >
                 <div style={{display: "flex", fontSize: 30, fontWeight: 700}}>
-                    <span style={{color: SUCCESS}}>3 h</span>
+                    <span style={{color: colors.success}}>3 h</span>
                     <span style={{marginLeft: 10}}>of overlap</span>
                 </div>
                 <div style={{display: "flex", position: "relative", flexDirection: "column", marginTop: 8}}>
@@ -69,8 +68,8 @@ export default function Image() {
                             bottom: 0,
                             left: x(OVERLAP.start),
                             width: x(OVERLAP.end - OVERLAP.start),
-                            borderLeft: `2px solid ${SUCCESS}`,
-                            borderRight: `2px solid ${SUCCESS}`,
+                            borderLeft: `2px solid ${colors.success}`,
+                            borderRight: `2px solid ${colors.success}`,
                             background: "rgba(74,222,128,0.12)",
                         }}
                     />
