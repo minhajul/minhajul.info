@@ -1,11 +1,10 @@
 import type {MetadataRoute} from "next";
-import {profile} from "@/data/profile";
-import {siteDescription} from "@/lib/metadata";
+import {siteDescription, siteTitle} from "@/lib/metadata";
 import {colors} from "@/lib/theme";
 
 export default function manifest(): MetadataRoute.Manifest {
     return {
-        name: `${profile.name} — ${profile.role}`,
+        name: siteTitle,
         short_name: "Minhaj",
         description: siteDescription,
         start_url: "/",

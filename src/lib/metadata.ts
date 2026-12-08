@@ -1,6 +1,6 @@
 import type {Metadata} from "next";
 import {profile} from "@/data/profile";
-import {alt, contentType, size} from "@/app/opengraph-image";
+import {ogSize} from "@/lib/og";
 
 export const siteTitle = `${profile.name} — ${profile.role}`;
 export const siteDescription = "Full-stack & DevOps engineer building scalable backend systems and the AWS and Kubernetes infrastructure that runs them, with PHP, Go and Next.js.";
@@ -25,7 +25,7 @@ export const siteTwitter = {
 
 // The site's share image (src/app/opengraph-image.tsx). A page that sets its own openGraph
 // loses the inherited image, so pages without a share image of their own name it explicitly.
-const siteImage = {url: "/opengraph-image", alt, type: contentType, ...size};
+const siteImage = {url: "/opengraph-image", alt: siteTitle, type: "image/png", ...ogSize};
 
 type Page = {
     /** Leave out on the home page, whose title is the site title itself. */
