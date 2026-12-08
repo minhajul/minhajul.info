@@ -1,7 +1,8 @@
 import type {MetadataRoute} from 'next';
 import {tools} from '@/data/tools';
+import {siteUrl} from '@/lib/metadata';
 
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://minhajul.info';
+const BASE_URL = siteUrl;
 
 export default function sitemap(): MetadataRoute.Sitemap {
     const toolRoutes = tools.map((tool) => tool.url.slice(1));

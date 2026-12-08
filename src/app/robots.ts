@@ -1,6 +1,7 @@
 import type {MetadataRoute} from 'next';
+import {siteUrl} from '@/lib/metadata';
 
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://minhajul.info';
+const BASE_URL = siteUrl;
 
 export default function robots(): MetadataRoute.Robots {
     return {
