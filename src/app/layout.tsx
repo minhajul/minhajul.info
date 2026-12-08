@@ -6,7 +6,7 @@ import Footer from "@/components/Footer";
 import type {Metadata} from "next";
 import type {ReactNode} from "react";
 import {profile} from "@/data/profile";
-import {siteOpenGraph, siteTwitter} from "@/lib/metadata";
+import {siteOpenGraph, siteTwitter, siteUrl} from "@/lib/metadata";
 
 const geistSans = Geist({
     subsets: ["latin"],
@@ -21,9 +21,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-    metadataBase: new URL(
-        process.env.NEXT_PUBLIC_SITE_URL || "https://minhajul.info"
-    ),
+    metadataBase: new URL(siteUrl),
     title: {
         default: `${profile.name} — ${profile.role}`,
         template: `%s | ${profile.name}`,

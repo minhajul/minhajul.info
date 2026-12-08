@@ -1,6 +1,5 @@
 import type {MetadataRoute} from 'next';
-
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://minhajul.info';
+import {siteUrl} from '@/lib/metadata';
 
 export default function robots(): MetadataRoute.Robots {
     return {
@@ -8,9 +7,9 @@ export default function robots(): MetadataRoute.Robots {
             {
                 userAgent: '*',
                 allow: '/',
-                disallow: ['/api/', '/_next/'],
+                disallow: '/api/',
             },
         ],
-        sitemap: `${BASE_URL}/sitemap.xml`,
+        sitemap: `${siteUrl}/sitemap.xml`,
     };
 }

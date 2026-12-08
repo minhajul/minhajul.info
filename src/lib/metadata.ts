@@ -2,6 +2,9 @@ import type {Metadata} from "next";
 import {profile} from "@/data/profile";
 import type {Tool} from "@/data/tools";
 
+/** The site's origin, for absolute URLs. NEXT_PUBLIC_SITE_URL overrides it, e.g. for local builds. */
+export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://minhajul.info";
+
 // Next replaces a parent's openGraph/twitter object instead of merging it, so any
 // segment that sets its own spreads these in to keep the site-wide fields.
 export const siteOpenGraph = {
