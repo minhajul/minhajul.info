@@ -9,13 +9,14 @@ function repoSlug(url: string) {
     return url.replace(/^https?:\/\/(www\.)?github\.com\//, "");
 }
 
-function Preview({project}: { project: Project }) {
+function Preview({project, eager}: { project: Project; eager: boolean }) {
     if (project.image) {
         return (
             <Image
                 src={project.image}
                 alt=""
                 fill
+                loading={eager ? "eager" : undefined}
                 sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
                 className="object-cover object-left transition-transform duration-500 group-hover:scale-[1.03]"
             />
@@ -43,13 +44,15 @@ function Preview({project}: { project: Project }) {
 
 type ProjectCardProps = {
     project: Project;
+    /** Load the screenshot eagerly. Set it on the card whose image is the page's LCP. */
+    eager?: boolean;
 };
 
-export default function ProjectCard({project}: ProjectCardProps) {
+export default function ProjectCard({project, eager = false}: ProjectCardProps) {
     return (
         <Card padded={false} className="flex h-full flex-col">
             <div className="relative aspect-[16/9] overflow-hidden border-b border-line bg-background">
-                <Preview project={project}/>
+                <Preview project={project} eager={eager}/>
             </div>
 
             <div className="flex grow flex-col p-5 sm:p-6">

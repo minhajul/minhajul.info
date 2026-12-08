@@ -10,6 +10,9 @@ export const metadata: Metadata = {
 
 const sortedProjects = [...projects].sort((a, b) => Number(!!b.featured) - Number(!!a.featured));
 
+// Featured projects have no screenshot, so the first card with one is the page's LCP: don't lazy-load it.
+const lcpProjectUrl = sortedProjects.find((project) => project.image)?.url;
+
 export default function Projects() {
     return (
         <div>
@@ -20,7 +23,7 @@ export default function Projects() {
 
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
                 {sortedProjects.map((project) => (
-                    <ProjectCard key={project.url} project={project}/>
+                    <ProjectCard key={project.url} project={project} eager={project.url === lcpProjectUrl}/>
                 ))}
             </div>
         </div>
