@@ -1,6 +1,7 @@
 import {profile} from "@/data/profile";
 import {socialLinks} from "@/data/social";
 import type {Tool} from "@/data/tools";
+import {isExternalUrl} from "@/lib/links";
 import {siteUrl} from "@/lib/metadata";
 
 const absolute = (path: string) => new URL(path, siteUrl).href;
@@ -19,7 +20,7 @@ export const personJsonLd = {
     description: profile.tagline,
     image: absolute(profile.photo),
     // Profile pages only, not the mailto link
-    sameAs: socialLinks.map((link) => link.href).filter((href) => href.startsWith("https://")),
+    sameAs: socialLinks.map((link) => link.href).filter(isExternalUrl),
 };
 
 /** schema.org WebApplication for a tool page: a free tool that runs in the browser. */

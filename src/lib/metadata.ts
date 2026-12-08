@@ -17,10 +17,12 @@ export const siteOpenGraph = {
     locale: "en_US",
 } satisfies Metadata["openGraph"];
 
+const twitterHandle = "@minhaj_cse";
+
 export const siteTwitter = {
     card: "summary_large_image",
-    site: "@minhaj_cse",
-    creator: "@minhaj_cse",
+    site: twitterHandle,
+    creator: twitterHandle,
 } satisfies Metadata["twitter"];
 
 // The site's share image (src/app/opengraph-image.tsx). A page that sets its own openGraph
