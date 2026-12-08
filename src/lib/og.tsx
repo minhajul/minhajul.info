@@ -40,3 +40,46 @@ export function OgFrame({path, children}: OgFrameProps) {
         </div>
     );
 }
+
+type OgToolCardProps = {
+    title: string;
+    tagline: string;
+    /** Short selling points, shown as pill badges under the tagline. */
+    features: string[];
+    /** Width cap for the title column, so long titles wrap before the preview. */
+    maxWidth?: number;
+    /** A mock of the tool on the right, so the card shows what the tool does. */
+    children: ReactNode;
+};
+
+/** A tool's share image: its title, tagline and feature badges beside a preview of the tool. */
+export function OgToolCard({title, tagline, features, maxWidth = 560, children}: OgToolCardProps) {
+    return (
+        <OgFrame path="minhajul.info/tools">
+            <div style={{display: "flex", alignItems: "center", justifyContent: "space-between", marginTop: 40}}>
+                <div style={{display: "flex", flexDirection: "column", maxWidth}}>
+                    <div style={{fontSize: 68, fontWeight: 700, letterSpacing: -2, lineHeight: 1.05}}>{title}</div>
+                    <div style={{fontSize: 28, color: colors.muted, marginTop: 24, lineHeight: 1.4}}>{tagline}</div>
+                    <div style={{display: "flex", gap: 12, marginTop: 36}}>
+                        {features.map(feature => (
+                            <div
+                                key={feature}
+                                style={{
+                                    display: "flex",
+                                    padding: "8px 18px",
+                                    borderRadius: 999,
+                                    border: `2px solid ${colors.lineStrong}`,
+                                    fontSize: 22,
+                                    color: colors.foreground,
+                                }}
+                            >
+                                {feature}
+                            </div>
+                        ))}
+                    </div>
+                </div>
+                {children}
+            </div>
+        </OgFrame>
+    );
+}
