@@ -46,9 +46,11 @@ type ProjectCardProps = {
     project: Project;
     /** Load the screenshot eagerly. Set it on the card whose image is the page's LCP. */
     eager?: boolean;
+    /** The title's heading level, one below the heading the card sits under. */
+    headingLevel?: "h2" | "h3";
 };
 
-export default function ProjectCard({project, eager}: ProjectCardProps) {
+export default function ProjectCard({project, eager, headingLevel: Title = "h3"}: ProjectCardProps) {
     return (
         <Card padded={false} className="flex h-full flex-col">
             <div className="relative aspect-[16/9] overflow-hidden border-b border-line bg-background">
@@ -57,7 +59,7 @@ export default function ProjectCard({project, eager}: ProjectCardProps) {
 
             <div className="flex grow flex-col p-5 sm:p-6">
                 <div className="flex items-start justify-between gap-3">
-                    <h3 className="font-semibold text-foreground">
+                    <Title className="font-semibold text-foreground">
                         <a
                             href={project.url}
                             {...externalLinkProps(project.url)}
@@ -65,7 +67,7 @@ export default function ProjectCard({project, eager}: ProjectCardProps) {
                         >
                             {project.title}
                         </a>
-                    </h3>
+                    </Title>
                     <ArrowUpRightIcon
                         aria-hidden="true"
                         className="size-5 shrink-0 text-subtle transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent"

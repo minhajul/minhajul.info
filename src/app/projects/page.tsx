@@ -24,7 +24,7 @@ export default function Projects() {
 
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
                 {sortedProjects.map((project) => (
-                    <ProjectCard key={project.url} project={project} eager={project.url === lcpProjectUrl}/>
+                    <ProjectCard key={project.url} project={project} eager={project.url === lcpProjectUrl} headingLevel="h2"/>
                 ))}
             </div>
         </div>
