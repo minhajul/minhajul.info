@@ -1,10 +1,10 @@
 import Link from "next/link";
 import type {ComponentType, SVGProps} from "react";
 import {ArrowRightIcon} from "@heroicons/react/20/solid";
-import {GlobeAltIcon, KeyIcon, PencilSquareIcon} from "@heroicons/react/24/outline";
+import {GlobeAltIcon, PencilSquareIcon} from "@heroicons/react/24/outline";
 import Heading from "@/components/Heading";
 import Card from "@/components/Card";
-import {jwtDecoder, linkedInPostFormatter, timezoneOverlap, tools} from "@/data/tools";
+import {linkedInPostFormatter, timezoneOverlap, tools} from "@/data/tools";
 import {profile} from "@/data/profile";
 import type {Metadata} from "next";
 
@@ -18,7 +18,6 @@ type Icon = ComponentType<SVGProps<SVGSVGElement>>;
 // Presentation only, keyed by url so the data file stays free of React imports
 const DETAILS: Record<string, { icon: Icon; category: string }> = {
     [linkedInPostFormatter.url]: {icon: PencilSquareIcon, category: "Writing"},
-    [jwtDecoder.url]: {icon: KeyIcon, category: "Auth"},
     [timezoneOverlap.url]: {icon: GlobeAltIcon, category: "Remote work"},
 };
 

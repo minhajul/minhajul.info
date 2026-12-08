@@ -10,12 +10,6 @@ export const linkedInPostFormatter: Tool = {
     "description": "Format LinkedIn posts with bold, italic, underline and lists, and preview exactly how they'll look in the feed before you publish."
 };
 
-export const jwtDecoder: Tool = {
-    "title": "JWT Decoder",
-    "url": "/tools/jwt-decoder",
-    "description": "Decode a JSON Web Token's header and payload and check when it expires. Your token never leaves the browser."
-};
-
 export const timezoneOverlap: Tool = {
     "title": "Time Zone Overlap Finder",
     "url": "/tools/timezone-overlap",
@@ -24,6 +18,5 @@ export const timezoneOverlap: Tool = {
 
 export const tools: Tool[] = [
     linkedInPostFormatter,
-    jwtDecoder,
     timezoneOverlap,
 ];
