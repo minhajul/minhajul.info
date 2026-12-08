@@ -1,10 +1,7 @@
-import {ChevronDownIcon} from "@heroicons/react/20/solid";
 import type {Experience} from "@/data/experiences";
 import CompanyMonogram from "@/components/CompanyMonogram";
 import {companyPeriod, formatPeriod, groupByCompany, splitMetrics} from "@/lib/experience";
 import {externalLinkProps} from "@/lib/links";
-
-const VISIBLE_BULLETS = 3;
 
 function Bullet({text}: { text: string }) {
     return (
@@ -19,11 +16,6 @@ function Bullet({text}: { text: string }) {
 }
 
 function Role({role, showDate}: { role: Experience; showDate: boolean }) {
-    // Collapsing a single bullet behind a toggle isn't worth the extra click.
-    const limit = role.description.length > VISIBLE_BULLETS + 1 ? VISIBLE_BULLETS : role.description.length;
-    const visible = role.description.slice(0, limit);
-    const hidden = role.description.slice(limit);
-
     return (
         <li className="relative pl-8">
             <span
@@ -36,21 +28,8 @@ function Role({role, showDate}: { role: Experience; showDate: boolean }) {
             </div>
 
             <ul className="mt-3 space-y-2 text-sm leading-6 text-muted">
-                {visible.map((item) => <Bullet key={item} text={item}/>)}
+                {role.description.map((item) => <Bullet key={item} text={item}/>)}
             </ul>
-
-            {hidden.length > 0 && (
-                <details className="group/more mt-2">
-                    <summary className="inline-flex cursor-pointer list-none items-center gap-1 rounded text-sm font-medium text-accent hover:text-foreground [&::-webkit-details-marker]:hidden">
-                        <span className="group-open/more:hidden">Show {hidden.length} more</span>
-                        <span className="hidden group-open/more:inline">Show less</span>
-                        <ChevronDownIcon aria-hidden="true" className="size-4 transition-transform group-open/more:rotate-180"/>
-                    </summary>
-                    <ul className="mt-2 space-y-2 text-sm leading-6 text-muted">
-                        {hidden.map((item) => <Bullet key={item} text={item}/>)}
-                    </ul>
-                </details>
-            )}
         </li>
     );
 }
