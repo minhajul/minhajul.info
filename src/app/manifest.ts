@@ -1,12 +1,13 @@
 import type {MetadataRoute} from "next";
 import {profile} from "@/data/profile";
+import {siteDescription} from "@/lib/metadata";
 import {colors} from "@/lib/theme";
 
 export default function manifest(): MetadataRoute.Manifest {
     return {
         name: `${profile.name} — ${profile.role}`,
         short_name: "Minhaj",
-        description: "Full-stack software engineer with advanced knowledge in DevOps",
+        description: siteDescription,
         start_url: "/",
         display: "standalone",
         background_color: colors.background,

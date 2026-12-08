@@ -10,7 +10,8 @@ import {pageMetadata} from "@/lib/metadata";
 
 export const metadata = pageMetadata({
     title: "Tools",
-    description: `Small, free utilities built by ${profile.name}.`,
+    // Names each tool, so the description stays right as tools come and go
+    description: `Free browser tools by ${profile.name}: ${new Intl.ListFormat("en").format(tools.map((tool) => tool.title))}.`,
     url: "/tools",
 });
 

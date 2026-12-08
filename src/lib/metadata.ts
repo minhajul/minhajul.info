@@ -3,7 +3,7 @@ import {profile} from "@/data/profile";
 import {alt, contentType, size} from "@/app/opengraph-image";
 
 export const siteTitle = `${profile.name} — ${profile.role}`;
-export const siteDescription = "Full-stack software engineer with advanced knowledge in DevOps. Building scalable applications with PHP, Python, Go, React, Next.js.";
+export const siteDescription = "Full-stack & DevOps engineer building scalable backend systems and the AWS and Kubernetes infrastructure that runs them, with PHP, Go and Next.js.";
 
 /** The site's origin, for absolute URLs. NEXT_PUBLIC_SITE_URL overrides it, e.g. for local builds. */
 export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://minhajul.info";
