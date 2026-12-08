@@ -9,7 +9,9 @@ import {experiences} from "@/data/experiences";
 import Link from "next/link";
 import CopyEmailButton from "@/components/CopyEmailButton";
 import {profile} from "@/data/profile";
+import JsonLd from "@/components/JsonLd";
 import {pageMetadata, siteDescription} from "@/lib/metadata";
+import {personJsonLd} from "@/lib/structuredData";
 import {buttonPrimary} from "@/lib/styles";
 
 export const metadata = pageMetadata({description: siteDescription, url: "/"});
@@ -19,6 +21,7 @@ const featuredProjects = projects.filter((project) => project.featured);
 export default function Home() {
     return (
         <div className="space-y-24">
+            <JsonLd data={personJsonLd}/>
             <Hero/>
 
             <section>
