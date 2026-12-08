@@ -3,10 +3,11 @@ import "./globals.css";
 import {Geist, Geist_Mono} from "next/font/google";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import type {Metadata} from "next";
+import type {Metadata, Viewport} from "next";
 import type {ReactNode} from "react";
 import {profile} from "@/data/profile";
-import {siteOpenGraph, siteTwitter, siteUrl} from "@/lib/metadata";
+import {siteDescription, siteOpenGraph, siteTitle, siteTwitter, siteUrl} from "@/lib/metadata";
+import {colors} from "@/lib/theme";
 
 const geistSans = Geist({
     subsets: ["latin"],
@@ -23,20 +24,17 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
     metadataBase: new URL(siteUrl),
     title: {
-        default: `${profile.name} — ${profile.role}`,
+        default: siteTitle,
         template: `%s | ${profile.name}`,
     },
-    description: "Full-stack software engineer with advanced knowledge in DevOps. Building scalable applications with PHP, Python, Go, React, Next.js.",
-    twitter: {
-        ...siteTwitter,
-        title: `${profile.name} — ${profile.role}`,
-        description: "Full-stack software engineer with advanced knowledge in DevOps.",
-    },
-    openGraph: {
-        ...siteOpenGraph,
-        title: `${profile.name} — ${profile.role}`,
-        description: "Full-stack software engineer with advanced knowledge in DevOps.",
-    },
+    description: siteDescription,
+    openGraph: siteOpenGraph,
+    twitter: siteTwitter,
+};
+
+// Mobile browsers tint their toolbar with this, so it blends into the dark page
+export const viewport: Viewport = {
+    themeColor: colors.background,
 };
 
 type RootLayoutProps = {

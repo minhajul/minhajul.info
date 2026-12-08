@@ -1,12 +1,13 @@
 import Heading from "@/components/Heading";
 import ProjectCard from "@/components/ProjectCard";
 import {projects} from "@/data/projects";
-import type {Metadata} from "next";
+import {pageMetadata} from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
     title: "Projects",
     description: "Open-source work exploring distributed systems, observability, and platform engineering.",
-}
+    url: "/projects",
+});
 
 const sortedProjects = [...projects].sort((a, b) => Number(!!b.featured) - Number(!!a.featured));
 
@@ -23,7 +24,7 @@ export default function Projects() {
 
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
                 {sortedProjects.map((project) => (
-                    <ProjectCard key={project.url} project={project} eager={project.url === lcpProjectUrl}/>
+                    <ProjectCard key={project.url} project={project} eager={project.url === lcpProjectUrl} headingLevel="h2"/>
                 ))}
             </div>
         </div>

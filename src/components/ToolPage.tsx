@@ -2,7 +2,9 @@ import Link from "next/link";
 import type {ReactNode} from "react";
 import {CheckIcon, ChevronRightIcon} from "@heroicons/react/20/solid";
 import Heading from "@/components/Heading";
+import JsonLd from "@/components/JsonLd";
 import type {Tool} from "@/data/tools";
+import {toolJsonLd} from "@/lib/structuredData";
 
 // Every tool works client-side, so nothing typed into one is sent anywhere
 const HIGHLIGHTS = ["Free", "No sign-up", "Runs in your browser"];
@@ -17,6 +19,7 @@ type ToolPageProps = {
 export default function ToolPage({tool, children}: ToolPageProps) {
     return (
         <div>
+            <JsonLd data={toolJsonLd(tool)}/>
             <nav aria-label="Breadcrumb" className="mb-6">
                 <ol className="flex items-center gap-1.5 text-sm text-subtle">
                     <li>

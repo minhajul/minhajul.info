@@ -2,8 +2,9 @@ import {ImageResponse} from "next/og";
 import {profile} from "@/data/profile";
 import {colors} from "@/lib/theme";
 import {loadProfilePhoto, OgFrame, ogSize} from "@/lib/og";
+import {siteTitle} from "@/lib/metadata";
 
-export const alt = `${profile.name} — ${profile.role}`;
+export const alt = siteTitle;
 export const size = ogSize;
 export const contentType = "image/png";
 
