@@ -3,15 +3,13 @@ import {profile} from "@/data/profile";
 import {jwtDecoder} from "@/data/tools";
 import {colors} from "@/lib/theme";
 import {OgToolCard, ogSize} from "@/lib/og";
+import {JWT_SEGMENTS} from "@/lib/jwtSegments";
 
 export const alt = `${jwtDecoder.title} — a free tool by ${profile.name}`;
 export const size = ogSize;
 export const contentType = "image/png";
 
 const FEATURES = ["Free", "No sign-up", "Client-side"];
-
-// Tailwind's rose-400 and violet-400, matching the decoder's header and payload colours
-const SEGMENT_COLORS = {header: "#fb7185", payload: "#a78bfa", signature: colors.accent};
 
 const PAYLOAD_LINES: [string, string][] = [
     ["sub", "\"1234567890\""],
@@ -42,14 +40,14 @@ export default function Image() {
                     }}
                 >
                     <div style={{display: "flex", fontSize: 18, color: colors.subtle}}>
-                        <span style={{color: SEGMENT_COLORS.header}}>eyJhbGciOi</span>
+                        <span style={{color: JWT_SEGMENTS.header.hex}}>eyJhbGciOi</span>
                         <span>.</span>
-                        <span style={{color: SEGMENT_COLORS.payload}}>eyJzdWIiOiIx</span>
+                        <span style={{color: JWT_SEGMENTS.payload.hex}}>eyJzdWIiOiIx</span>
                         <span>.</span>
-                        <span style={{color: SEGMENT_COLORS.signature}}>SflKxwRJ</span>
+                        <span style={{color: JWT_SEGMENTS.signature.hex}}>SflKxwRJ</span>
                     </div>
                     <div style={{display: "flex", marginTop: 20, fontSize: 16, color: colors.subtle}}>PAYLOAD</div>
-                    <div style={{display: "flex", flexDirection: "column", marginTop: 6, color: SEGMENT_COLORS.payload}}>
+                    <div style={{display: "flex", flexDirection: "column", marginTop: 6, color: JWT_SEGMENTS.payload.hex}}>
                         <div style={{display: "flex"}}>{"{"}</div>
                         {PAYLOAD_LINES.map(([key, value]) => (
                             <div key={key} style={{display: "flex", paddingLeft: 24}}>
