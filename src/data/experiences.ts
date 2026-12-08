@@ -21,7 +21,7 @@ export const experiences: Experience[] = [
             "Building a RAG-based AI chatbot in Python with FastAPI and LangChain, deployed on Cloudflare",
             "Modernise legacy applications by breaking monolithic systems into Kubernetes-based microservices on AWS",
             "Developed a high-performance event-processing platform with Go and Kafka, using message queues and dead-letter queues to stay reliable during traffic spikes",
-            "Set up monitoring, logging and alerting with Prometheus, Grafana and Loki, and built AI-powered root-cause analysis tooling that cuts post-incident triage time",
+            "Set up monitoring, logging and alerting with Prometheus, Grafana and Loki",
             "Run CI/CD with GitHub Actions, Jenkins and ArgoCD for faster, low-downtime releases, using Tailscale for private-network deployments",
             "Built automated root-cause analysis tooling that cuts post-incident triage time for the diagnostic platforms",
         ],
@@ -85,7 +85,6 @@ export const experiences: Experience[] = [
         end: "2015-05",
         description: [
             "Built and customised WordPress themes and plugins for marketplace clients, improving site functionality, performance and user experience",
-            "Customise Wordpress theme and plugin based on system requirements",
             "Manage Server and cPanel",
         ],
     },
