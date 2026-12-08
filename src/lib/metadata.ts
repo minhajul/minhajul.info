@@ -19,6 +19,7 @@ export const siteOpenGraph = {
 export const siteTwitter = {
     card: "summary_large_image",
     site: "@minhaj_cse",
+    creator: "@minhaj_cse",
 } satisfies Metadata["twitter"];
 
 // The site's share image (src/app/opengraph-image.tsx). A page that sets its own openGraph

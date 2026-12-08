@@ -3,10 +3,11 @@ import "./globals.css";
 import {Geist, Geist_Mono} from "next/font/google";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import type {Metadata} from "next";
+import type {Metadata, Viewport} from "next";
 import type {ReactNode} from "react";
 import {profile} from "@/data/profile";
 import {siteDescription, siteOpenGraph, siteTitle, siteTwitter, siteUrl} from "@/lib/metadata";
+import {colors} from "@/lib/theme";
 
 const geistSans = Geist({
     subsets: ["latin"],
@@ -30,6 +31,11 @@ export const metadata: Metadata = {
     // Fallbacks for pages without their own share text, such as the 404 page
     openGraph: {...siteOpenGraph, title: siteTitle, description: siteDescription},
     twitter: {...siteTwitter, title: siteTitle, description: siteDescription},
+};
+
+// Mobile browsers tint their toolbar with this, so it blends into the dark page
+export const viewport: Viewport = {
+    themeColor: colors.background,
 };
 
 type RootLayoutProps = {
