@@ -6,12 +6,13 @@ import Heading from "@/components/Heading";
 import Card from "@/components/Card";
 import {linkedInPostFormatter, timezoneOverlap, tools} from "@/data/tools";
 import {profile} from "@/data/profile";
-import type {Metadata} from "next";
+import {pageMetadata} from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
     title: "Tools",
     description: `Small, free utilities built by ${profile.name}.`,
-}
+    url: "/tools",
+});
 
 type Icon = ComponentType<SVGProps<SVGSVGElement>>;
 

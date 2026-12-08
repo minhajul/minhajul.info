@@ -1,12 +1,13 @@
 import Heading from "@/components/Heading";
 import ProjectCard from "@/components/ProjectCard";
 import {projects} from "@/data/projects";
-import type {Metadata} from "next";
+import {pageMetadata} from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
     title: "Projects",
     description: "Open-source work exploring distributed systems, observability, and platform engineering.",
-}
+    url: "/projects",
+});
 
 const sortedProjects = [...projects].sort((a, b) => Number(!!b.featured) - Number(!!a.featured));
 

@@ -9,7 +9,10 @@ import {experiences} from "@/data/experiences";
 import Link from "next/link";
 import CopyEmailButton from "@/components/CopyEmailButton";
 import {profile} from "@/data/profile";
+import {pageMetadata, siteDescription} from "@/lib/metadata";
 import {buttonPrimary} from "@/lib/styles";
+
+export const metadata = pageMetadata({description: siteDescription, url: "/"});
 
 const featuredProjects = projects.filter((project) => project.featured);
 

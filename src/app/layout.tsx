@@ -6,7 +6,7 @@ import Footer from "@/components/Footer";
 import type {Metadata} from "next";
 import type {ReactNode} from "react";
 import {profile} from "@/data/profile";
-import {siteOpenGraph, siteTwitter, siteUrl} from "@/lib/metadata";
+import {siteDescription, siteOpenGraph, siteTitle, siteTwitter, siteUrl} from "@/lib/metadata";
 
 const geistSans = Geist({
     subsets: ["latin"],
@@ -23,20 +23,13 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
     metadataBase: new URL(siteUrl),
     title: {
-        default: `${profile.name} — ${profile.role}`,
+        default: siteTitle,
         template: `%s | ${profile.name}`,
     },
-    description: "Full-stack software engineer with advanced knowledge in DevOps. Building scalable applications with PHP, Python, Go, React, Next.js.",
-    twitter: {
-        ...siteTwitter,
-        title: `${profile.name} — ${profile.role}`,
-        description: "Full-stack software engineer with advanced knowledge in DevOps.",
-    },
-    openGraph: {
-        ...siteOpenGraph,
-        title: `${profile.name} — ${profile.role}`,
-        description: "Full-stack software engineer with advanced knowledge in DevOps.",
-    },
+    description: siteDescription,
+    // Fallbacks for pages without their own share text, such as the 404 page
+    openGraph: {...siteOpenGraph, title: siteTitle, description: siteDescription},
+    twitter: {...siteTwitter, title: siteTitle, description: siteDescription},
 };
 
 type RootLayoutProps = {

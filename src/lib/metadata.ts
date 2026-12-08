@@ -1,6 +1,9 @@
 import type {Metadata} from "next";
 import {profile} from "@/data/profile";
-import type {Tool} from "@/data/tools";
+import {alt, contentType, size} from "@/app/opengraph-image";
+
+export const siteTitle = `${profile.name} — ${profile.role}`;
+export const siteDescription = "Full-stack software engineer with advanced knowledge in DevOps. Building scalable applications with PHP, Python, Go, React, Next.js.";
 
 /** The site's origin, for absolute URLs. NEXT_PUBLIC_SITE_URL overrides it, e.g. for local builds. */
 export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://minhajul.info";
@@ -18,13 +21,29 @@ export const siteTwitter = {
     site: "@minhaj_cse",
 } satisfies Metadata["twitter"];
 
-/** Title, description, canonical URL and share cards for a tool page. */
-export function toolMetadata({title, description, url}: Tool): Metadata {
+// The site's share image (src/app/opengraph-image.tsx). A page that sets its own openGraph
+// loses the inherited image, so pages without a share image of their own name it explicitly.
+const siteImage = {url: "/opengraph-image", alt, type: contentType, ...size};
+
+type Page = {
+    /** Leave out on the home page, whose title is the site title itself. */
+    title?: string;
+    description: string;
+    /** The page's path, e.g. "/projects". */
+    url: string;
+    /** The page has its own opengraph-image file, which explicit images would override. */
+    ownImage?: boolean;
+};
+
+/** Title, description, canonical URL and share cards for a page. */
+export function pageMetadata({title, description, url, ownImage}: Page): Metadata {
+    // Share cards get the same full title as the browser tab
+    const shareTitle = title ? `${title} | ${profile.name}` : siteTitle;
     return {
-        title,
+        ...(title && {title}),
         description,
         alternates: {canonical: url},
-        openGraph: {...siteOpenGraph, title, description, url},
-        twitter: {...siteTwitter, title, description},
+        openGraph: {...siteOpenGraph, title: shareTitle, description, url, ...(!ownImage && {images: siteImage})},
+        twitter: {...siteTwitter, title: shareTitle, description},
     };
 }

@@ -2,9 +2,9 @@ import TimezoneOverlapFinder from "@/components/TimezoneOverlapFinder";
 import TimezoneOverlapGuide from "@/components/TimezoneOverlapGuide";
 import ToolPage from "@/components/ToolPage";
 import {timezoneOverlap} from "@/data/tools";
-import {toolMetadata} from "@/lib/metadata";
+import {pageMetadata} from "@/lib/metadata";
 
-export const metadata = toolMetadata(timezoneOverlap);
+export const metadata = pageMetadata({...timezoneOverlap, ownImage: true});
 
 export default function TimezoneOverlapPage() {
     return (

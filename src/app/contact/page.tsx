@@ -6,12 +6,13 @@ import {EMAIL, socialLinks} from "@/data/social";
 import {externalLinkProps} from "@/lib/links";
 import {buttonPrimary} from "@/lib/styles";
 import {ArrowUpRightIcon, EnvelopeIcon} from "@heroicons/react/20/solid";
-import type {Metadata} from "next";
+import {pageMetadata} from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
     title: "Contact",
     description: "Get in touch about remote, hybrid, or onsite software engineering and DevOps roles.",
-}
+    url: "/contact",
+});
 
 export default function Contact() {
     return (
