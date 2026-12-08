@@ -9,7 +9,8 @@ export const siteDescription = "Full-stack & DevOps engineer building scalable b
 export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://minhajul.info";
 
 // Next replaces a parent's openGraph/twitter object instead of merging it, so any
-// segment that sets its own spreads these in to keep the site-wide fields.
+// segment that sets its own spreads these in to keep the site-wide fields. Their title
+// and description are left out: Next fills them in from each page's own.
 export const siteOpenGraph = {
     siteName: profile.name,
     type: "website",
@@ -36,15 +37,12 @@ type Page = {
     ownImage?: boolean;
 };
 
-/** Title, description, canonical URL and share cards for a page. */
+/** Title, description, canonical URL and share image for a page. Next copies the title and description into the share cards. */
 export function pageMetadata({title, description, url, ownImage}: Page): Metadata {
-    // Share cards get the same full title as the browser tab
-    const shareTitle = title ? `${title} | ${profile.name}` : siteTitle;
     return {
         ...(title && {title}),
         description,
         alternates: {canonical: url},
-        openGraph: {...siteOpenGraph, title: shareTitle, description, url, ...(!ownImage && {images: siteImage})},
-        twitter: {...siteTwitter, title: shareTitle, description},
+        openGraph: {...siteOpenGraph, url, ...(!ownImage && {images: siteImage})},
     };
 }

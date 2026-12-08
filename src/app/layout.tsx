@@ -28,9 +28,8 @@ export const metadata: Metadata = {
         template: `%s | ${profile.name}`,
     },
     description: siteDescription,
-    // Fallbacks for pages without their own share text, such as the 404 page
-    openGraph: {...siteOpenGraph, title: siteTitle, description: siteDescription},
-    twitter: {...siteTwitter, title: siteTitle, description: siteDescription},
+    openGraph: siteOpenGraph,
+    twitter: siteTwitter,
 };
 
 // Mobile browsers tint their toolbar with this, so it blends into the dark page
