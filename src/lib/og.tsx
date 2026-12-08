@@ -45,9 +45,6 @@ export function OgFrame({path, children}: OgFrameProps) {
     );
 }
 
-// The title column and the preview panel share this width, so a wider panel narrows the title
-const ROW_WIDTH = 1000;
-
 const panel: CSSProperties = {
     display: "flex",
     flexDirection: "column",
@@ -65,7 +62,7 @@ type OgToolCardProps = {
     tagline: string;
     /** The tool's own selling point, shown as a badge after "Free" and "No sign-up". */
     feature: string;
-    /** Overrides for the preview panel, such as a wider width. */
+    /** Overrides for the preview panel's style. */
     panelStyle?: CSSProperties;
     /** A mock of the tool, shown in a panel on the right so the card shows what the tool does. */
     children: ReactNode;
@@ -73,11 +70,10 @@ type OgToolCardProps = {
 
 /** A tool's share image: its title, tagline and feature badges beside a preview of the tool. */
 export function OgToolCard({title, tagline, feature, panelStyle, children}: OgToolCardProps) {
-    const panelStyles = {...panel, ...panelStyle};
     return (
         <OgFrame path="minhajul.info/tools">
             <div style={{display: "flex", alignItems: "center", justifyContent: "space-between", marginTop: 40}}>
-                <div style={{display: "flex", flexDirection: "column", maxWidth: ROW_WIDTH - Number(panelStyles.width)}}>
+                <div style={{display: "flex", flexDirection: "column", maxWidth: 560}}>
                     <div style={{fontSize: 68, fontWeight: 700, letterSpacing: -2, lineHeight: 1.05}}>{title}</div>
                     <div style={{fontSize: 28, color: colors.muted, marginTop: 24, lineHeight: 1.4}}>{tagline}</div>
                     <div style={{display: "flex", gap: 12, marginTop: 36}}>
@@ -98,7 +94,7 @@ export function OgToolCard({title, tagline, feature, panelStyle, children}: OgTo
                         ))}
                     </div>
                 </div>
-                <div style={panelStyles}>{children}</div>
+                <div style={{...panel, ...panelStyle}}>{children}</div>
             </div>
         </OgFrame>
     );
