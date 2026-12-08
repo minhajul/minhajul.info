@@ -8,8 +8,6 @@ export const alt = `${cronExplainer.title} — a free tool by ${profile.name}`;
 export const size = ogSize;
 export const contentType = "image/png";
 
-const FEATURES = ["Free", "No sign-up", "Next run times"];
-
 // A fixed example, so the card shows what the tool does
 const FIELDS = [
     {raw: "*/15", label: "minute"},
@@ -26,7 +24,7 @@ export default function Image() {
             <OgToolCard
                 title={cronExplainer.title}
                 tagline="Cron schedules in plain English, with the next runs in your time zone."
-                features={FEATURES}
+                feature="Next run times"
                 panelStyle={{width: 480}}
             >
                 <div style={{display: "flex", justifyContent: "space-between"}}>

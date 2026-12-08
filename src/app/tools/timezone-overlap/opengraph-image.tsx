@@ -8,8 +8,6 @@ export const alt = `${timezoneOverlap.title} — a free tool by ${profile.name}`
 export const size = ogSize;
 export const contentType = "image/png";
 
-const FEATURES = ["Free", "No sign-up", "DST-aware"];
-
 // A mock chart: working hours as a share of a 24-hour day on the Dhaka axis
 const ROWS = [
     {city: "Dhaka", hours: "09:00–17:00", start: 9, end: 17},
@@ -27,7 +25,7 @@ export default function Image() {
             <OgToolCard
                 title={timezoneOverlap.title}
                 tagline="Find the working hours you share across time zones, for any date."
-                features={FEATURES}
+                feature="DST-aware"
                 panelStyle={{padding: 24, lineHeight: "normal"}}
             >
                 <div style={{display: "flex", fontSize: 30, fontWeight: 700}}>

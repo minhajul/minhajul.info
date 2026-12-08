@@ -8,8 +8,6 @@ export const alt = `${linkedInPostFormatter.title} — a free tool by ${profile.
 export const size = ogSize;
 export const contentType = "image/png";
 
-const FEATURES = ["Free", "No sign-up", "Live preview"];
-
 export default async function Image() {
     const photoSrc = await loadProfilePhoto();
 
@@ -18,7 +16,7 @@ export default async function Image() {
             <OgToolCard
                 title={linkedInPostFormatter.title}
                 tagline="Bold, italic, underline and lists, with a live preview of your post."
-                features={FEATURES}
+                feature="Live preview"
             >
                 {/* A mock post, so the card shows what the tool does */}
                 <div style={{display: "flex", alignItems: "center", gap: 14}}>

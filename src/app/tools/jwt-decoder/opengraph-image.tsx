@@ -9,8 +9,6 @@ export const alt = `${jwtDecoder.title} — a free tool by ${profile.name}`;
 export const size = ogSize;
 export const contentType = "image/png";
 
-const FEATURES = ["Free", "No sign-up", "Client-side"];
-
 const PAYLOAD_LINES: [string, string][] = [
     ["sub", "\"1234567890\""],
     ["name", "\"Jane Doe\""],
@@ -23,7 +21,7 @@ export default function Image() {
             <OgToolCard
                 title={jwtDecoder.title}
                 tagline="Read a token's header, payload and expiry. It never leaves your browser."
-                features={FEATURES}
+                feature="Client-side"
             >
                 {/* A mock decoded token, so the card shows what the tool does */}
                 <div style={{display: "flex", fontSize: 18, color: colors.subtle}}>

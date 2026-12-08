@@ -59,8 +59,8 @@ const panel: CSSProperties = {
 type OgToolCardProps = {
     title: string;
     tagline: string;
-    /** Short selling points, shown as pill badges under the tagline. */
-    features: string[];
+    /** The tool's own selling point, shown as a badge after "Free" and "No sign-up". */
+    feature: string;
     /** Overrides for the preview panel, such as a wider width. */
     panelStyle?: CSSProperties;
     /** A mock of the tool, shown in a panel on the right so the card shows what the tool does. */
@@ -68,7 +68,7 @@ type OgToolCardProps = {
 };
 
 /** A tool's share image: its title, tagline and feature badges beside a preview of the tool. */
-export function OgToolCard({title, tagline, features, panelStyle, children}: OgToolCardProps) {
+export function OgToolCard({title, tagline, feature, panelStyle, children}: OgToolCardProps) {
     const panelStyles = {...panel, ...panelStyle};
     return (
         <OgFrame path="minhajul.info/tools">
@@ -77,9 +77,9 @@ export function OgToolCard({title, tagline, features, panelStyle, children}: OgT
                     <div style={{fontSize: 68, fontWeight: 700, letterSpacing: -2, lineHeight: 1.05}}>{title}</div>
                     <div style={{fontSize: 28, color: colors.muted, marginTop: 24, lineHeight: 1.4}}>{tagline}</div>
                     <div style={{display: "flex", gap: 12, marginTop: 36}}>
-                        {features.map(feature => (
+                        {["Free", "No sign-up", feature].map(badge => (
                             <div
-                                key={feature}
+                                key={badge}
                                 style={{
                                     display: "flex",
                                     padding: "8px 18px",
@@ -89,7 +89,7 @@ export function OgToolCard({title, tagline, features, panelStyle, children}: OgT
                                     color: colors.foreground,
                                 }}
                             >
-                                {feature}
+                                {badge}
                             </div>
                         ))}
                     </div>
