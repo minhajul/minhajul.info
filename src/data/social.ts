@@ -1,6 +1,6 @@
 export const EMAIL = "kmsohelinfo@gmail.com";
 
-export type SocialLink = {
+type SocialLink = {
     name: string;
     href: string;
     handle: string;

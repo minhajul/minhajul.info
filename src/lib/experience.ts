@@ -1,6 +1,6 @@
 import type {Experience} from "@/data/experiences";
 
-export type CompanyGroup = {
+type CompanyGroup = {
     company: string;
     roles: Experience[];
 };
