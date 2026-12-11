@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+<defs>
+  <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse">
+    <circle cx="20" cy="20" r="2" fill="#ffffff" fill-opacity="0.06"/>
+  </pattern>
+  <radialGradient id="glow" cx="0.5" cy="0.5" r="0.75">
+    <stop offset="0" stop-color="#60a5fa" stop-opacity="0.22"/>
+    <stop offset="1" stop-color="#60a5fa" stop-opacity="0"/>
+  </radialGradient>
+  <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
+    <feGaussianBlur stdDeviation="18"/>
+  </filter>
+  <marker id="arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+    <path d="M0 0 L10 5 L0 10 z" fill="#60a5fa"/>
+  </marker>
+</defs>
+<rect width="1600" height="900" fill="#0b0b0e"/>
+<rect width="1600" height="900" fill="url(#dots)"/>
+<rect width="1600" height="900" fill="url(#glow)"/>
+
+<path d="M180 450 H520" stroke="#a1a1aa" stroke-opacity="0.5" stroke-width="6"/>
+<path d="M250 450 C 290 450, 290 320, 340 320 H420 C 470 320, 470 450, 510 450" fill="none" stroke="#4ade80" stroke-opacity="0.8" stroke-width="6"/>
+<circle cx="200" cy="450" r="18" fill="#0b0b0e" stroke="#a1a1aa" stroke-width="6"/>
+<circle cx="300" cy="450" r="18" fill="#0b0b0e" stroke="#a1a1aa" stroke-width="6"/>
+<circle cx="380" cy="320" r="18" fill="#0b0b0e" stroke="#4ade80" stroke-width="6"/>
+<circle cx="520" cy="450" r="24" fill="#60a5fa" stroke="#60a5fa" stroke-width="6"/>
+<text x="350" y="560" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="34" fill="#a1a1aa">main</text>
+
+<line x1="560" y1="450" x2="660" y2="450" stroke="#60a5fa" stroke-width="4" stroke-dasharray="2 14" stroke-linecap="round"/>
+<circle cx="800" cy="450" r="120" fill="#60a5fa" fill-opacity="0.18" filter="url(#soft)"/>
+<path d="M687.2 409.0 A120 120 0 0 1 903.9 390.0" fill="none" stroke="#60a5fa" stroke-width="8" stroke-linecap="round" marker-end="url(#arrow)"/><path d="M912.8 491.0 A120 120 0 0 1 696.1 510.0" fill="none" stroke="#60a5fa" stroke-width="8" stroke-linecap="round" marker-end="url(#arrow)"/>
+<circle cx="800" cy="450" r="58" fill="#131316" stroke="rgba(255,255,255,0.16)" stroke-width="2"/>
+<path d="M776 452 l16 16 l32 -34" fill="none" stroke="#4ade80" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="800" y="640" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="34" fill="#a1a1aa">sync</text>
+<line x1="940" y1="450" x2="1030" y2="450" stroke="#60a5fa" stroke-width="4" stroke-dasharray="2 14" stroke-linecap="round"/>
+
+<rect x="1040" y="160" width="420" height="580" rx="32" fill="#131316" fill-opacity="0.7" stroke="#60a5fa" stroke-opacity="0.6" stroke-width="3" stroke-dasharray="14 12"/>
+<text x="1080" y="220" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="32" fill="#60a5fa">cluster</text>
+<polygon points="1170.0,262.0 1237.5,301.0 1237.5,379.0 1170.0,418.0 1102.5,379.0 1102.5,301.0" fill="#60a5fa" fill-opacity="0.12" stroke="#60a5fa" stroke-width="4" stroke-linejoin="round"/><text x="1170" y="354" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="38" font-weight="600" fill="#60a5fa">api</text>
+<polygon points="1330.0,262.0 1397.5,301.0 1397.5,379.0 1330.0,418.0 1262.5,379.0 1262.5,301.0" fill="#60a5fa" fill-opacity="0.12" stroke="#60a5fa" stroke-width="4" stroke-linejoin="round"/><text x="1330" y="354" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="38" font-weight="600" fill="#60a5fa">api</text>
+<polygon points="1250.0,402.0 1317.5,441.0 1317.5,519.0 1250.0,558.0 1182.5,519.0 1182.5,441.0" fill="#4ade80" fill-opacity="0.12" stroke="#4ade80" stroke-width="4" stroke-linejoin="round"/><text x="1250" y="494" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="38" font-weight="600" fill="#4ade80">web</text>
+<polyline points="1090,680 1150,650 1200,666 1260,610 1320,630 1410,580" fill="none" stroke="#60a5fa" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1410" cy="580" r="9" fill="#60a5fa"/>
+
+</svg>
