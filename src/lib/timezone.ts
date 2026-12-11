@@ -1,7 +1,7 @@
 // Pure time zone math for the Time Zone Overlap Finder. Everything goes through Intl,
 // so offsets (and DST) are correct for whichever date is being compared.
 
-export const MINUTES_PER_DAY = 24 * 60;
+const MINUTES_PER_DAY = 24 * 60;
 const MINUTE = 60_000;
 
 /** Minutes after local midnight. If `end` <= `start` the shift crosses midnight; equal means all day. */
@@ -13,7 +13,7 @@ export type Interval = { start: number; end: number };
 export type Person = { timeZone: string; hours: WorkHours };
 
 /** The smallest change to one person's hours that gives everyone a shared window. */
-export type NearMiss = {
+type NearMiss = {
     person: number;
     /** Positive means start later, negative means start earlier. */
     shiftMinutes: number;
@@ -117,7 +117,7 @@ export function offsetMinutes(timeZone: string, instant: number) {
 }
 
 /** "2026-03-08" plus `days`, as a date string. */
-export function addDays(date: string, days: number) {
+function addDays(date: string, days: number) {
     const [y, m, d] = date.split("-").map(Number);
     return new Date(Date.UTC(y, m - 1, d + days)).toISOString().slice(0, 10);
 }
@@ -146,7 +146,7 @@ const DAY = MINUTES_PER_DAY * MINUTE;
  * A time skipped by a DST jump moves forward by the jump (02:30 becomes 03:30), and a
  * repeated time picks its first occurrence, the same as JavaScript's Date does.
  */
-export function zonedToUtc(timeZone: string, date: string, minutes: number) {
+function zonedToUtc(timeZone: string, date: string, minutes: number) {
     const [y, m, d] = date.split("-").map(Number);
     const wall = Date.UTC(y, m - 1, d) + minutes * MINUTE;
     // A day either side is past any switch-over near this time, so these are the offsets in play
@@ -157,7 +157,7 @@ export function zonedToUtc(timeZone: string, date: string, minutes: number) {
     return matches.length ? Math.min(...matches) : wall - before;
 }
 
-export function shiftLength({start, end}: WorkHours) {
+function shiftLength({start, end}: WorkHours) {
     return (end - start + MINUTES_PER_DAY) % MINUTES_PER_DAY || MINUTES_PER_DAY;
 }
 
@@ -177,7 +177,7 @@ function workIntervals({timeZone, hours}: Person, date: string, days: number[]):
     return merged;
 }
 
-export function intersect(a: Interval[], b: Interval[]): Interval[] {
+function intersect(a: Interval[], b: Interval[]): Interval[] {
     const out: Interval[] = [];
     for (const x of a) {
         for (const y of b) {
