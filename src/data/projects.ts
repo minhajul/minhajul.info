@@ -17,6 +17,20 @@ export const projects: Project[] = [
         "description": "A visual review tool that lets Claude Code see the UI it writes: it drives real Chrome so you can mark up a running page and have the agent fix exactly what you pointed at."
     },
     {
+        "title": "NexScraper",
+        "url": "https://github.com/minhajul/nex-scraper",
+        "featured": true,
+        "technologies": ['Next.js', 'Nest.js', 'PostgreSQL', 'Kubernetes', 'Firecrawl', 'Claude API'],
+        "description": "A self-hosted scraping platform: scrape a page, crawl a site, or upload documents and get clean Markdown you can search and ask Claude about. A NestJS API queues jobs in Postgres for a Firecrawl worker, all on local Kubernetes."
+    },
+    {
+        "title": "Kube Sandbox",
+        "url": "https://github.com/minhajul/kube-sandbox",
+        "featured": true,
+        "technologies": ['Docker', 'Kubernetes', 'ArgoCD', 'Grafana', 'Prometheus', 'Loki', 'CI/CD', 'Nest.js'],
+        "description": "A GitOps-driven microservices sandbox built for practicing Kubernetes, CI/CD, and GitOps locally. It contains two NestJS backend services and a Next.js frontend, deployed to Kubernetes."
+    },
+    {
         "title": "Laravel Grafana",
         "url": "https://github.com/minhajul/laravel-grafana",
         "image": "/projects/laravel-grafana.png",
@@ -31,23 +45,14 @@ export const projects: Project[] = [
         "description": "This is a terminal user interface (TUI) application built with Go and BubbleTea for cleaning up Docker images and containers."
     },
     {
-        "title": "Kube Sandbox",
-        "url": "https://github.com/minhajul/kube-sandbox",
-        "featured": true,
-        "technologies": ['Docker', 'Kubernetes', 'ArgoCD', 'Grafana', 'Prometheus', 'Loki', 'CI/CD', 'Nest.js'],
-        "description": "A GitOps-driven microservices sandbox built for practicing Kubernetes, CI/CD, and GitOps locally. It contains two NestJS backend services and a Next.js frontend, deployed to Kubernetes."
-    },
-    {
         "title": "Go - Thundering Herd",
         "url": "https://github.com/minhajul/go-thundering-herd",
-        "featured": true,
         "technologies": ['Golang', 'Docker', 'Kafka', 'System Design', 'PostgreSQL'],
         "description": "A distributed system designed to send millions of emails to users across 100+ different time zones at exactly midnight their local time."
     },
     {
         "title": "Go - Sentinel",
         "url": "https://github.com/minhajul/sentinel",
-        "featured": true,
         "technologies": ['Golang', 'Docker', 'Kafka', 'System Design', 'PostgreSQL', 'Grafana', 'Prometheus', 'Loki'],
         "description": "Sentinel is a high-throughput, append-only event sourcing system designed to provide compliance, traceability, and \"time-travel\" debugging capabilities for enterprise microservices."
     },
