@@ -21,14 +21,14 @@ export const projects: Project[] = [
         "url": "https://github.com/minhajul/nex-scraper",
         "featured": true,
         "technologies": ['Next.js', 'Nest.js', 'PostgreSQL', 'Kubernetes', 'Firecrawl', 'Claude API'],
-        "description": "A self-hosted scraping platform: scrape a page, crawl a site, or upload documents and get clean Markdown you can search and ask Claude about. A NestJS API queues jobs in Postgres for a Firecrawl worker, all on local Kubernetes."
+        "description": "A self-hosted scraping platform: scrape a page, crawl a site, or upload documents, then search the clean Markdown and ask Claude about it. Runs on local Kubernetes."
     },
     {
         "title": "Kube Sandbox",
         "url": "https://github.com/minhajul/kube-sandbox",
         "featured": true,
         "technologies": ['Docker', 'Kubernetes', 'ArgoCD', 'Grafana', 'Prometheus', 'Loki', 'CI/CD', 'Nest.js'],
-        "description": "A GitOps-driven microservices sandbox built for practicing Kubernetes, CI/CD, and GitOps locally. It contains two NestJS backend services and a Next.js frontend, deployed to Kubernetes."
+        "description": "A GitOps-driven microservices sandbox for practicing Kubernetes, CI/CD, and GitOps locally: two NestJS backend services and a Next.js frontend, deployed to Kubernetes."
     },
     {
         "title": "Laravel Grafana",
