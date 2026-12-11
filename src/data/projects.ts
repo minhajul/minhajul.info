@@ -19,6 +19,7 @@ export const projects: Project[] = [
     {
         "title": "NexScraper",
         "url": "https://github.com/minhajul/nex-scraper",
+        "image": "/projects/nex-scraper.svg",
         "featured": true,
         "technologies": ['Next.js', 'Nest.js', 'PostgreSQL', 'Kubernetes', 'Firecrawl', 'Claude API'],
         "description": "A self-hosted scraping platform: scrape a page, crawl a site, or upload documents, then search the clean Markdown and ask Claude about it. Runs on local Kubernetes."
@@ -26,6 +27,7 @@ export const projects: Project[] = [
     {
         "title": "Kube Sandbox",
         "url": "https://github.com/minhajul/kube-sandbox",
+        "image": "/projects/kube-sandbox.svg",
         "featured": true,
         "technologies": ['Docker', 'Kubernetes', 'ArgoCD', 'Grafana', 'Prometheus', 'Loki', 'CI/CD', 'Nest.js'],
         "description": "A GitOps-driven microservices sandbox for practicing Kubernetes, CI/CD, and GitOps locally: two NestJS backend services and a Next.js frontend, deployed to Kubernetes."
@@ -47,6 +49,7 @@ export const projects: Project[] = [
     {
         "title": "Kubernetes Microservices",
         "url": "https://github.com/minhajul/kubernetes-microservices",
+        "image": "/projects/kubernetes-microservices.svg",
         "technologies": ['Laravel', 'Next.js', 'Docker', 'Grafana', 'Prometheus', 'Loki', 'Promtail'],
         "description": "A cloud-native application stack featuring Laravel (Backend), Next.js (Frontend), and Kubernetes, complete with a full observability suite (Loki, Grafana, Fluent Bit)."
     }

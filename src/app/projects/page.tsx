@@ -11,7 +11,7 @@ export const metadata = pageMetadata({
 
 const sortedProjects = [...projects].sort((a, b) => Number(!!b.featured) - Number(!!a.featured));
 
-// Not every card has a screenshot, so the first card with one is the page's LCP: don't lazy-load it.
+// The first card with a screenshot is the page's LCP: don't lazy-load it.
 const lcpProjectUrl = sortedProjects.find((project) => project.image)?.url;
 
 export default function Projects() {
