@@ -17,7 +17,7 @@ type SkillCardProps = {
 
 export default function SkillCard({skill}: SkillCardProps) {
     return (
-        <Card>
+        <Card className="flex flex-col">
             <div className="flex items-start gap-3">
                 <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl border border-line bg-accent/10 text-accent">
                     <svg viewBox="0 0 24 24" fill="currentColor" className="size-5" aria-hidden="true">
@@ -30,7 +30,7 @@ export default function SkillCard({skill}: SkillCardProps) {
                 </div>
             </div>
 
-            <div className="mt-5 flex flex-wrap gap-1.5">
+            <div className="mt-auto flex flex-wrap gap-1.5 pt-5">
                 {skill.technologies.map((tech) => (
                     <Tag key={tech}>{tech}</Tag>
                 ))}
