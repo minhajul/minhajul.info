@@ -9,6 +9,14 @@ export type Project = {
 
 export const projects: Project[] = [
     {
+        "title": "Ayna",
+        "url": "https://github.com/devShahriar/ayna",
+        "image": "/projects/ayna.png",
+        "featured": true,
+        "technologies": ['Node.js', 'Playwright', 'SQLite', 'Claude Code', 'AI Agents'],
+        "description": "A visual review tool that lets Claude Code see the UI it writes: it drives real Chrome so you can mark up a running page and have the agent fix exactly what you pointed at. I contributed the activity-rail redesign, review-window fixes, and a faster, reliable test suite."
+    },
+    {
         "title": "Laravel Grafana",
         "url": "https://github.com/minhajul/laravel-grafana",
         "image": "/projects/laravel-grafana.png",
