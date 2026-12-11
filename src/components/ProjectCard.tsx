@@ -44,7 +44,7 @@ function Preview({project, eager}: { project: Project; eager?: boolean }) {
 
 type ProjectCardProps = {
     project: Project;
-    /** Load the screenshot eagerly. Set it on the card whose image is the page's LCP. */
+    /** Load the image eagerly. Set it on the card whose image is the page's LCP. */
     eager?: boolean;
     /** The title's heading level, one below the heading the card sits under. */
     headingLevel?: "h2" | "h3";

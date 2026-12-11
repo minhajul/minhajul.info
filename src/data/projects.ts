@@ -11,7 +11,7 @@ export const projects: Project[] = [
     {
         "title": "Ayna",
         "url": "https://github.com/devShahriar/ayna",
-        "image": "/projects/ayna.png",
+        "image": "/projects/ayna.svg",
         "featured": true,
         "technologies": ['Node.js', 'Playwright', 'SQLite', 'Claude Code', 'AI Agents'],
         "description": "A visual review tool that lets Claude Code see the UI it writes: it drives real Chrome so you can mark up a running page and have the agent fix exactly what you pointed at."
