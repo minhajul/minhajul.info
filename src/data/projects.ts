@@ -35,14 +35,14 @@ export const projects: Project[] = [
     {
         "title": "Laravel Grafana",
         "url": "https://github.com/minhajul/laravel-grafana",
-        "image": "/projects/laravel-grafana.png",
+        "image": "/projects/laravel-grafana.svg",
         "technologies": ['Laravel', 'Docker', 'Grafana', 'Prometheus'],
         "description": "Monitoring the performance of the Laravel app using Grafana, Prometheus, and Loki. Containerizing the project using Docker."
     },
     {
         "title": "Docker Cleaner",
         "url": "https://github.com/minhajul/docker-cleaner",
-        "image": "/projects/docker-cleaner.png",
+        "image": "/projects/docker-cleaner.svg",
         "technologies": ['Golang', 'Docker', 'Bubbletea', 'Lipgloss'],
         "description": "This is a terminal user interface (TUI) application built with Go and BubbleTea for cleaning up Docker images and containers."
     },
