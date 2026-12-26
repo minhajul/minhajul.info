@@ -34,8 +34,8 @@ You can add #hashtags, links and emojis 🤩
 
 This line will appear below the ...more`;
 
-// Hashtags and links, which LinkedIn highlights
-const HIGHLIGHT_PATTERN = /(#[\p{L}\p{N}_]+|https?:\/\/\S+)/u;
+// Hashtags and links, which LinkedIn highlights. Punctuation after a link isn't part of it.
+const HIGHLIGHT_PATTERN = /(#[\p{L}\p{N}_]+|https?:\/\/\S*[^\s.,;:!?)])/u;
 
 function renderBody(text: string) {
     // Splitting on a capture group puts the matches at the odd indexes
