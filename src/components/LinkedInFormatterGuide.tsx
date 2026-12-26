@@ -33,7 +33,7 @@ const FAQS: Faq[] = [
     },
     {
         question: "Is my post saved or sent anywhere?",
-        answer: "No. Everything runs in your browser, your text never leaves your device, and it's gone when you close the page.",
+        answer: "It's never sent anywhere. Everything runs in your browser and your text never leaves your device. Your draft is kept in the current tab so a refresh doesn't lose it, and it's cleared when you close the tab.",
     },
 ];
 

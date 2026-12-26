@@ -6,6 +6,7 @@ import {ClipboardIcon, CheckIcon} from '@heroicons/react/20/solid'
 import {useState} from "react";
 import {useEditor} from "@tiptap/react";
 import {LINKEDIN_CHARACTER_LIMIT, tiptapJsonToLinkedInText} from "@/lib/TiptapTextFormatter";
+import {loadDraft, saveDraft} from "@/lib/linkedInDraft";
 import {tiptapExtensions} from "@/lib/tiptapConfig";
 import {buttonPrimary, panel} from "@/lib/styles";
 import {useCopyToClipboard} from "@/lib/useCopyToClipboard";
@@ -29,8 +30,17 @@ export default function LinkedInPostFormatter() {
     const editor = useEditor({
         extensions: tiptapExtensions,
         immediatelyRender: false,
-        // The preview and the copied text update live as you type
-        onUpdate: ({editor}) => setFormattedText(tiptapJsonToLinkedInText(editor.getJSON())),
+        onCreate: ({editor}) => {
+            const draft = loadDraft();
+            // Kept out of the history, so Undo can't wipe the restored draft
+            if (draft) editor.chain().setMeta('addToHistory', false).setContent(draft).run();
+        },
+        // The preview, the copied text and the saved draft update live as you type
+        onUpdate: ({editor}) => {
+            const content = editor.getJSON();
+            setFormattedText(tiptapJsonToLinkedInText(content));
+            saveDraft(editor.isEmpty ? null : content);
+        },
     });
 
     const copyToClipboard = async () => {

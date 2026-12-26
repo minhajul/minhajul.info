@@ -67,45 +67,62 @@ function formatTextNode(node: JSONContent): string {
     return text;
 }
 
+const linkHref = (node: JSONContent): string | undefined =>
+    node.marks?.find(mark => mark.type === 'link')?.attrs?.href;
+
+/** Drops what a link's text usually leaves out, so "example.com" matches "https://example.com/". */
+const bareUrl = (url: string) => url.trim().replace(/^(https?:\/\/|mailto:)/i, '').replace(/\/$/, '');
+
 /**
- * Recursively processes a Tiptap JSON node and converts it to LinkedIn-compatible text.
- * @param {object} node The Tiptap JSON node.
- * @returns {string} The converted text.
+ * Converts a block's text. LinkedIn can't hide a URL behind text, so each link's URL is
+ * written out after it: "my article (https://example.com)".
  */
-function processNode(node: JSONContent): string {
-    if (node.type === 'bulletList' || node.type === 'orderedList') {
-        // Tiptap's list structure is nested: bulletList/orderedList -> listItem -> paragraph,
-        // so prepend the marker to each item's content here.
-        const start = node.attrs?.start ?? 1;
-        const items = (node.content || []).map((listItem, index) => {
-            const marker = node.type === 'bulletList' ? '•' : `${start + index}.`;
-            return `${marker} ${processNode(listItem).trim()}`;
-        });
-        // Single line break between list items, double after the whole list
-        return items.join('\n') + '\n\n';
-    }
-
+function formatInline(nodes: JSONContent[]): string {
     let text = '';
+    let linkText = '';
 
-    if (node.type === 'text') {
-        text = formatTextNode(node);
-    } else if (node.type === 'hardBreak') {
+    nodes.forEach((node, index) => {
         // Shift+Enter inserts a line break without starting a new paragraph
-        text = '\n';
-    }
+        const part = node.type === 'hardBreak' ? '\n' : formatTextNode(node);
+        text += part;
 
-    if (node.content) {
-        node.content.forEach(childNode => {
-            text += processNode(childNode);
-        });
-    }
+        const href = linkHref(node);
+        if (!href) return;
 
-    if (node.type === 'paragraph') {
-        // LinkedIn posts use double line breaks for paragraphs
-        text = text + '\n\n';
-    }
+        // Bold or italic inside a link splits it into several nodes, so wait for the last one
+        linkText += part;
+        if (nodes[index + 1] && linkHref(nodes[index + 1]) === href) return;
+
+        // Links typed out in full already show their URL, and relative ones lead nowhere on LinkedIn
+        if (/^(https?:|mailto:)/i.test(href) && bareUrl(linkText) !== bareUrl(href)) {
+            const url = ` (${href.replace(/^mailto:/i, '')})`;
+            // Keep any space at the end of the link's text after the URL
+            text = text.trimEnd() + url + text.slice(text.trimEnd().length);
+        }
+        linkText = '';
+    });
 
     return text;
+}
+
+const isList = (node: JSONContent) => node.type === 'bulletList' || node.type === 'orderedList';
+
+// An em space, because ordinary spaces at the start of a line can get collapsed
+const LIST_INDENT = '\u2003';
+
+/** Converts a list to one line per item, indenting the lists nested inside it. */
+function formatList(list: JSONContent, depth = 0): string {
+    const start = list.attrs?.start ?? 1;
+    const bullet = depth === 0 ? '•' : '◦';
+
+    return (list.content || []).map((listItem, index) => {
+        const marker = list.type === 'bulletList' ? bullet : `${start + index}.`;
+        const body = (listItem.content || []).map((block, blockIndex) => {
+            if (isList(block)) return '\n' + formatList(block, depth + 1);
+            return (blockIndex > 0 ? '\n\n' : '') + formatInline(block.content || []).trim();
+        }).join('');
+        return `${LIST_INDENT.repeat(depth)}${marker} ${body}`;
+    }).join('\n');
 }
 
 /**
@@ -118,10 +135,10 @@ export function tiptapJsonToLinkedInText(tiptapJson: JSONContent | null): string
         return '';
     }
 
-    let result = tiptapJson.content.map(processNode).join('');
-
-    // Clean up any trailing double newlines
-    result = result.replace(/(\n\n)+$/, '');
-
-    return result;
+    // LinkedIn posts use double line breaks between paragraphs
+    return tiptapJson.content
+        .map(block => isList(block) ? formatList(block) : formatInline(block.content || []))
+        .join('\n\n')
+        // Clean up any trailing double newlines
+        .replace(/(\n\n)+$/, '');
 }
