@@ -5,7 +5,7 @@ export const colors = {
     surface: "#131316",
     foreground: "#f4f4f5",
     muted: "#a1a1aa",
-    subtle: "#71717a",
+    subtle: "#888892",
     accent: "#60a5fa",
     success: "#4ade80",
     line: "rgba(255,255,255,0.08)",

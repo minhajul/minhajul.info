@@ -69,7 +69,7 @@ export default function Header() {
                 </ul>
             </nav>
 
-            <Dialog open={mobileMenuOpen} onClose={setMobileMenuOpen} className="md:hidden">
+            <Dialog open={mobileMenuOpen} onClose={setMobileMenuOpen} aria-label="Menu" className="md:hidden">
                 <div className="fixed inset-0 z-50 bg-black/60" />
                 <DialogPanel className="fixed inset-y-0 right-0 z-50 w-full overflow-y-auto border-l border-line bg-background px-6 py-4 sm:max-w-sm">
                     <div className="flex h-8 items-center justify-between">
