@@ -33,6 +33,13 @@ export const projects: Project[] = [
         "description": "A GitOps-driven microservices sandbox for practicing Kubernetes, CI/CD, and GitOps locally: two NestJS backend services and a Next.js frontend, deployed to Kubernetes."
     },
     {
+        "title": "Jhotpot",
+        "url": "https://github.com/minhajul/jhotpot",
+        "image": "/projects/jhotpot.svg",
+        "technologies": ['Rust', 'macOS', 'AppKit', 'ScreenCaptureKit', 'Homebrew'],
+        "description": "A small Mac menu bar app that captures a whole page in one screenshot: it scrolls the page for you, takes pictures on the way down, and joins them into one tall image."
+    },
+    {
         "title": "Laravel Grafana",
         "url": "https://github.com/minhajul/laravel-grafana",
         "image": "/projects/laravel-grafana.svg",
